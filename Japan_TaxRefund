@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本退稅試算手帖 | 2026 先付後退新制版</title>
+
+  <!-- 發布前資安防護標頭：嚴格內容安全政策 (CSP)、Referrer 政策與 MIME 嗅探防護 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://open.er-api.com https://docs.google.com https://*.googleusercontent.com; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+  <!-- Bootstrap 5.3.3 CSS (附帶 SRI 子資源完整性雜湊驗證) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons 1.11.3 (附帶 SRI 驗證) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+"
+    crossorigin="anonymous"
+  />
+  <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================================
+       日系墨灰暗黑設計系統 (Japanese Sumi Dark Mode & Slate Blue)
+       ============================================================================ */
+    :root {
+      --jp-bg-sumi: #14181D;          /* 深墨灰黑主背景 */
+      --jp-card-bg: #1E242B;          /* 炭灰卡片底色 */
+      --jp-card-elevated: #252D36;    /* 內嵌互動區塊底色 */
+      --jp-border: #2E3742;           /* 暗銀灰細邊框 */
+      --jp-primary: #4A6572;          /* 主視覺色：藍鼠灰藍 */
+      --jp-primary-bright: #7FA3B5;   /* 暗底專用的亮霧藍 */
+      --jp-text-ink: #EDF2F7;         /* 和紙柔白主文字 */
+      --jp-text-muted: #9AA8B6;       /* 冷霧灰次要說明文字 */
+      --jp-warn-coral: #D96B66;       /* 警示色：珊瑚茜紅 */
+      --jp-warn-coral-light: #F08A85;
+      --jp-warn-coral-bg: rgba(217, 107, 102, 0.16);
+
+      /* 四大退稅公司專屬色票 */
+      --plat-jtax: #5E8B7E;           /* J-TaxRefund：霧青綠 */
+      --plat-gb: #5C85B8;             /* Global Blue：霧靛藍 */
+      --plat-jpre: #C89B54;           /* JPrefund：琥珀金 */
+      --plat-pie: #8E7AB5;            /* PIE VAT：暮光紫 */
+      --plat-mall: #78909C;           /* 商場共同櫃檯：冷岩灰藍 */
+    }
+
+    body {
+      background-color: var(--jp-bg-sumi);
+      color: var(--jp-text-ink);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 3rem;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* 頂部固定導覽列 */
+    .jp-header {
+      background-color: var(--jp-primary);
+      color: #FFFFFF;
+      border-bottom: 2px solid #2A3B44;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .jp-title-serif {
+      font-family: 'Noto Serif TC', serif;
+      letter-spacing: 0.06em;
+    }
+
+    .jp-hanko {
+      display: inline-block;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    /* 匯率微調器 */
+    .rate-pill {
+      background: rgba(20, 24, 29, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      color: #EDF2F7;
+      white-space: nowrap;
+    }
+
+    .rate-pill input {
+      width: 48px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+      padding: 0;
+      outline: none;
+    }
+
+    /* 暗夜黃昏富士山主視覺 Banner */
+    .jp-hero-banner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--jp-border);
+      background: linear-gradient(180deg, #22313F 0%, #3F5868 42%, #7D687A 74%, #BA857A 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .jp-hero-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 12px 15px 2px 15px;
+      color: #F8FAFC;
+    }
+
+    .jp-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(20, 24, 29, 0.48);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: #E2E8F0;
+    }
+
+    .jp-hero-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: -10px;
+    }
+
+    /* 頂部雙頁籤切換列 (Segment Control) */
+    .jp-nav-tabs {
+      background-color: var(--jp-card-bg);
+      border: 1px solid var(--jp-border);
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .jp-nav-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--jp-text-muted);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      min-height: 42px;
+    }
+
+    .jp-nav-tab-btn:hover {
+      color: var(--jp-text-ink);
+    }
+
+    .jp-nav-tab-btn.active {
+      background-color: var(--jp-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 通用卡片容器 */
+    .jp-card {
+      background-color: var(--jp-card-bg);
+      border: 1px solid var(--jp-border);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    /* 搜尋輸入框 */
+    .search-box-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      background-color: var(--jp-card-bg);
+      border: 1px solid var(--jp-border);
+      border-radius: 10px;
+      padding-left: 2.4rem;
+      padding-right: 2.3rem;
+      height: 44px;
+      font-size: 0.9rem;
+      color: var(--jp-text-ink);
+    }
+
+    .search-input::placeholder {
+      color: #6E7D8C;
+    }
+
+    .search-input:focus {
+      background-color: var(--jp-card-bg);
+      border-color: var(--jp-primary-bright);
+      color: var(--jp-text-ink);
+      box-shadow: 0 0 0 3px rgba(127, 163, 181, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--jp-text-muted);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--jp-text-muted);
+      padding: 6px;
+    }
+
+    /* 篩選標籤列與橫向滑動膠囊 */
+    .filter-label-mini {
+      font-size: 0.7rem;
+      color: var(--jp-text-muted);
+      margin-bottom: 3px;
+      padding-left: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jp-chip {
+      white-space: nowrap;
+      border: 1px solid var(--jp-border);
+      background-color: var(--jp-card-bg);
+      color: var(--jp-text-muted);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .jp-chip:hover {
+      border-color: #4A5A6B;
+      color: var(--jp-text-ink);
+    }
+
+    .jp-chip.active {
+      background-color: var(--jp-primary);
+      border-color: var(--jp-primary-bright);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* 四大退稅公司篩選膠囊啟動時的專屬色彩 */
+    .jp-chip[data-platform="J-TaxRefund"].active {
+      background-color: var(--plat-jtax);
+      border-color: #82B3A4;
+    }
+    .jp-chip[data-platform="Global Blue"].active {
+      background-color: var(--plat-gb);
+      border-color: #84A8D6;
+    }
+    .jp-chip[data-platform="JPrefund"].active {
+      background-color: #9C7638;
+      border-color: var(--plat-jpre);
+    }
+    .jp-chip[data-platform="PIE VAT"].active {
+      background-color: #6D5B91;
+      border-color: #AE9AD4;
+    }
+    .jp-chip[data-platform="商場共同櫃檯"].active {
+      background-color: #546A76;
+      border-color: #96B0BD;
+    }
+
+    .plat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* 四大退稅公司專屬徽章樣式 */
+    .plat-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .plat-badge-jtax {
+      background-color: rgba(94, 139, 126, 0.2);
+      color: #87C2B1;
+      border: 1px solid rgba(94, 139, 126, 0.45);
+    }
+
+    .plat-badge-gb {
+      background-color: rgba(92, 133, 184, 0.22);
+      color: #94B8E8;
+      border: 1px solid rgba(92, 133, 184, 0.48);
+    }
+
+    .plat-badge-jpre {
+      background-color: rgba(200, 155, 84, 0.2);
+      color: #E3BA78;
+      border: 1px solid rgba(200, 155, 84, 0.45);
+    }
+
+    .plat-badge-pie {
+      background-color: rgba(142, 122, 181, 0.22);
+      color: #C2B0E3;
+      border: 1px solid rgba(142, 122, 181, 0.48);
+    }
+
+    .plat-badge-mall {
+      background-color: rgba(120, 144, 156, 0.22);
+      color: #B4C7D1;
+      border: 1px solid rgba(120, 144, 156, 0.45);
+    }
+
+    /* 店家卡片樣式 */
+    .store-item {
+      cursor: pointer;
+      position: relative;
+      border-left-width: 4px;
+    }
+
+    .store-item:hover {
+      border-color: #465566;
+      background-color: #232A33;
+    }
+
+    .store-item.selected {
+      border-color: var(--jp-primary-bright);
+      background-color: #222C36;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    /* 手續費率徽章 */
+    .badge-fee-free {
+      background-color: rgba(94, 139, 126, 0.18);
+      color: #87C2B1;
+      border: 1px solid rgba(94, 139, 126, 0.42);
+      font-weight: 600;
+    }
+
+    .badge-fee-normal {
+      background-color: rgba(127, 163, 181, 0.16);
+      color: #B3D0DF;
+      border: 1px solid rgba(127, 163, 181, 0.35);
+      font-weight: 600;
+    }
+
+    .badge-fee-warn {
+      background-color: var(--jp-warn-coral-bg);
+      color: var(--jp-warn-coral-light);
+      border: 1px solid rgba(217, 107, 102, 0.45);
+      font-weight: 600;
+    }
+
+    .expand-stores-btn {
+      width: 100%;
+      background-color: var(--jp-card-elevated);
+      border: 1px dashed #425060;
+      color: var(--jp-primary-bright);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .expand-stores-btn:hover {
+      background-color: #2C3642;
+      color: #FFFFFF;
+    }
+
+    /* 試算器樣式 */
+    .calc-section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--jp-primary-bright);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .amount-input-group {
+      border: 1.5px solid var(--jp-primary-bright);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--jp-bg-sumi);
+    }
+
+    .amount-input-group .input-group-text {
+      background-color: #26333D;
+      color: #A5C4D4;
+      border: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .amount-input-group input {
+      background-color: var(--jp-bg-sumi);
+      border: none;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-align: right;
+      box-shadow: none !important;
+    }
+
+    .quick-amt-btn {
+      font-size: 0.75rem;
+      padding: 6px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--jp-border);
+      background: var(--jp-card-elevated);
+      color: #C5D3DF;
+      transition: all 0.15s;
+    }
+
+    .quick-amt-btn:hover, .quick-amt-btn:active {
+      background: var(--jp-primary);
+      border-color: var(--jp-primary-bright);
+      color: #FFFFFF;
+    }
+
+    .jp-segment .btn-check + .btn {
+      border-color: var(--jp-border);
+      color: var(--jp-text-muted);
+      background-color: var(--jp-card-elevated);
+      font-size: 0.74rem;
+      padding: 4px 8px;
+    }
+
+    .jp-segment .btn-check:checked + .btn {
+      background-color: var(--jp-primary);
+      border-color: var(--jp-primary-bright);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .method-option {
+      border: 1px solid var(--jp-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: var(--jp-card-elevated);
+      transition: all 0.15s ease;
+    }
+
+    .method-option:hover {
+      border-color: #4A5A6B;
+    }
+
+    .method-option.active {
+      border-color: var(--jp-primary-bright);
+      background-color: rgba(74, 101, 114, 0.25);
+    }
+
+    .method-badge-dark {
+      background-color: #181E24;
+      color: #B8C7D4;
+      border: 1px solid #35414E;
+      font-size: 0.69rem;
+    }
+
+    /* 試算結果輸出面板 */
+    .result-panel {
+      background-color: var(--jp-bg-sumi);
+      border: 1px solid var(--jp-border);
+      border-radius: 12px;
+    }
+
+    .breakdown-bar {
+      height: 13px;
+      border-radius: 7px;
+      background-color: #2A333D;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-net {
+      background-color: var(--plat-jtax);
+      transition: width 0.3s ease;
+    }
+
+    .bar-platform {
+      background-color: var(--plat-jpre);
+      transition: width 0.3s ease;
+    }
+
+    .bar-loss {
+      background-color: var(--jp-warn-coral);
+      transition: width 0.3s ease;
+    }
+
+    .jp-alert-coral {
+      background-color: var(--jp-warn-coral-bg);
+      border: 1px solid rgba(217, 107, 102, 0.4);
+      border-left: 4px solid var(--jp-warn-coral);
+      color: #F7BEBC;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .jp-alert-info {
+      background-color: rgba(74, 101, 114, 0.22);
+      border: 1px solid rgba(127, 163, 181, 0.3);
+      border-left: 4px solid var(--jp-primary-bright);
+      color: #D2E4EE;
+      border-radius: 8px;
+      font-size: 0.79rem;
+    }
+
+    /* ============================================================================
+       頁籤二：2026 先付後退時間軸與機場機台卡片
+       ============================================================================ */
+    .step-timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .step-timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--jp-primary-bright) 0%, var(--plat-jtax) 100%);
+      opacity: 0.5;
+    }
+
+    .step-item {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-number {
+      position: absolute;
+      left: -28px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--jp-primary);
+      border: 2px solid var(--jp-primary-bright);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wifi-box {
+      background-color: #161C22;
+      border: 1px dashed var(--jp-primary-bright);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+    }
+
+    .copy-mini-btn {
+      background-color: var(--jp-card-elevated);
+      border: 1px solid var(--jp-border);
+      color: var(--jp-primary-bright);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .copy-mini-btn:active {
+      background-color: var(--jp-primary);
+      color: #FFFFFF;
+    }
+
+    .kiosk-system-badge {
+      font-size: 0.71rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .sys-cash-japan {
+      background-color: rgba(92, 133, 184, 0.22);
+      color: #94B8E8;
+      border: 1px solid rgba(92, 133, 184, 0.45);
+    }
+
+    .sys-self-tax {
+      background-color: rgba(94, 139, 126, 0.2);
+      color: #87C2B1;
+      border: 1px solid rgba(94, 139, 126, 0.45);
+    }
+
+    .airport-sub-box {
+      background-color: var(--jp-card-elevated);
+      border: 1px solid var(--jp-border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    /* 頁尾資訊卡片與版權聲明 */
+    .jp-footer-box {
+      background-color: #191E24;
+      border: 1px solid var(--jp-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.73rem;
+      color: var(--jp-text-muted);
+      line-height: 1.6;
+    }
+
+    .status-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: rgba(127, 163, 181, 0.14);
+      border: 1px solid rgba(127, 163, 181, 0.3);
+      color: var(--jp-primary-bright);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.69rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="jp-header py-2 px-3 shadow">
+    <div class="app-container d-flex justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="jp-hanko">免税手帖</span>
+        <h1 class="h6 mb-0 fw-bold jp-title-serif">日本退稅試算手帖</h1>
+      </div>
+      <!-- 台幣參考匯率微調器 -->
+      <div class="rate-pill d-flex align-items-center gap-1" title="點擊微調日圓換算台幣參考匯率">
+        <span>¥1 = NT$</span>
+        <input type="number" id="exchangeRateInput" value="0.215" step="0.001" min="0.05" max="0.8" aria-label="日圓參考匯率" />
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container px-3 pt-3">
+
+    <!-- 黃昏富士山與台灣黑熊、柴犬主視覺 Banner -->
+    <section class="jp-hero-banner mb-3" aria-label="暗夜黃昏富士山主視覺">
+      <div class="jp-hero-overlay d-flex justify-content-between align-items-start">
+        <div>
+          <span class="jp-hero-badge mb-1">
+            <i class="bi bi-moon-stars"></i> 2026先付後退新制
+          </span>
+          <h2 class="h6 fw-bold mb-0 jp-title-serif" style="text-shadow: 0 1px 4px rgba(15,20,25,0.5);">
+            日本退稅試算手帖・輕鬆算實拿
+          </h2>
+          <p class="mb-0" style="font-size: 0.72rem; color: #E2E8F0; opacity: 0.92;">
+            四大退稅商集中篩選、刷卡 DCC 匯差與機場機台查詢
+          </p>
+        </div>
+      </div>
+
+      <!-- 日系可愛扁平向量插畫 SVG：黃昏富士山剪影 + 台灣黑熊與柴犬小旅人 -->
+      <svg class="jp-hero-svg" viewBox="0 0 540 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="暗夜黃昏富士山與台灣黑熊、柴犬旅人插畫">
+        <!-- 夜空星點 -->
+        <circle cx="312" cy="18" r="1.3" fill="#FFFFFF" fill-opacity="0.7" />
+        <circle cx="392" cy="14" r="1.5" fill="#FFFFFF" fill-opacity="0.55" />
+        <circle cx="486" cy="30" r="1.2" fill="#FFFFFF" fill-opacity="0.65" />
+        <circle cx="95" cy="22" r="1.1" fill="#FFFFFF" fill-opacity="0.5" />
+        <!-- 黃昏落日與光暈 -->
+        <circle cx="145" cy="66" r="23" fill="#FFE8CC" fill-opacity="0.72" />
+        <circle cx="145" cy="66" r="34" fill="#FFD8A8" fill-opacity="0.2" />
+        <!-- 遠景浮雲 -->
+        <path d="M44 40C44 35.5 47.5 32 52 32C54.5 32 56.7 33.1 58.2 34.9C59.8 31.4 63.3 29 67.5 29C73.2 29 77.8 33.6 77.8 39.3C77.8 39.6 77.8 39.8 77.7 40H83C86.3 40 89 42.7 89 46C89 49.3 86.3 52 83 52H44C40.7 52 38 49.3 38 46C38 42.7 40.7 40 44 40Z" fill="#EDF2F7" fill-opacity="0.16" />
+        <path d="M424 25C424 21.7 426.7 19 430 19C431.9 19 433.6 19.9 434.7 21.3C436 18.7 438.7 17 441.8 17C446.2 17 449.8 20.6 449.8 25H454C456.8 25 459 27.2 459 30C459 32.8 456.8 35 454 35H424C421.2 35 419 32.8 419 30C419 27.2 421.2 25 424 25Z" fill="#EDF2F7" fill-opacity="0.15" />
+        <!-- 歸雁 -->
+        <path d="M350 32Q354 28 358 32Q362 28 366 32" stroke="#1E242B" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+        <path d="M372 40Q375 37 378 40Q381 37 384 40" stroke="#1E242B" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+        <!-- 富士山剪影與積雪 -->
+        <path d="M122 108C174 92 222 48 246 20C251 14 263 14 268 20C292 48 342 92 400 108H122Z" fill="#263540" />
+        <path d="M246 20C251 14 263 14 268 20C275 28 283 37 292 45L281 41L273 49L264 40L257 48L248 40L239 47L231 41L222 45C231 37 239 28 246 20Z" fill="#E2E8F0" fill-opacity="0.92" />
+        <!-- 鳥居剪影 -->
+        <g opacity="0.88" fill="#1C252C">
+          <rect x="366" y="80" width="3" height="22" rx="1" />
+          <rect x="383" y="80" width="3" height="22" rx="1" />
+          <path d="M360 78H392L390 81H362L360 78Z" />
+          <rect x="363" y="85" width="26" height="2.2" rx="1" />
+        </g>
+        <!-- 底部波浪山丘無縫融入 #14181D 背景 -->
+        <path d="M0 100Q140 90 280 100T540 98V124H0V100Z" fill="#1C242D" fill-opacity="0.9" />
+        <path d="M0 108Q180 100 360 108T540 105V124H0V108Z" fill="#14181D" />
+
+        <!-- 左側角色：台灣黑熊旅人（手持收據與手機） -->
+        <g transform="translate(50, 61)">
+          <rect x="4" y="20" width="12" height="22" rx="5" fill="#7D6358" />
+          <rect x="10" y="18" width="26" height="32" rx="12" fill="#232B33" stroke="#3B4754" stroke-width="0.8" />
+          <!-- 胸前白色 V 字領 -->
+          <path d="M17 28L23 34L29 28" stroke="#EDF2F7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="23" cy="14" r="12" fill="#232B33" />
+          <circle cx="13" cy="5" r="4" fill="#232B33" />
+          <circle cx="33" cy="5" r="4" fill="#232B33" />
+          <!-- 草帽 -->
+          <path d="M13 6C13 2 33 2 33 6H13Z" fill="#E8D8C8" />
+          <rect x="10" y="5.5" width="26" height="2.5" rx="1.2" fill="#CBB6A2" />
+          <ellipse cx="23" cy="16.5" rx="5.5" ry="4" fill="#F5EFEA" />
+          <circle cx="23" cy="15" r="1.6" fill="#1E242B" />
+          <circle cx="18.5" cy="13" r="1.3" fill="#FFFFFF" />
+          <circle cx="27.5" cy="13" r="1.3" fill="#FFFFFF" />
+          <!-- 手持免稅收據 -->
+          <rect x="33" y="21" width="9" height="14" rx="1.5" fill="#EDF2F7" stroke="#9AA8B6" stroke-width="0.9" />
+          <line x1="35" y1="25" x2="40" y2="25" stroke="#4A6572" stroke-width="1.2" />
+          <line x1="35" y1="28" x2="39" y2="28" stroke="#D96B66" stroke-width="1.2" />
+          <!-- 另一手拿手機 -->
+          <rect x="44" y="18" width="7" height="11" rx="1.5" fill="#4A6572" stroke="#EDF2F7" stroke-width="0.9" />
+        </g>
+
+        <!-- 右側角色：柴犬小旅人（手持日圓鈔票與免稅購物袋） -->
+        <g transform="translate(425, 65)">
+          <!-- 免稅購物袋 -->
+          <rect x="-14" y="24" width="14" height="16" rx="2" fill="#EDF2F7" />
+          <path d="M-10 24C-10 20 -4 20 -4 24" stroke="#D96B66" stroke-width="1.3" fill="none" />
+          <circle cx="-7" cy="32" r="2.5" fill="#D96B66" fill-opacity="0.85" />
+          <!-- 柴犬和服身體 -->
+          <rect x="6" y="18" width="24" height="28" rx="11" fill="#4A6572" />
+          <path d="M14 18L18 26L22 18" fill="#E2AE74" />
+          <!-- 手持日圓鈔票 -->
+          <rect x="29" y="21" width="10" height="6" rx="1" transform="rotate(-12 29 21)" fill="#A3C9A8" stroke="#2E4A36" stroke-width="0.7" />
+          <circle cx="18" cy="13" r="11" fill="#E2AE74" />
+          <path d="M8 7L10 0L15 5Z" fill="#E2AE74" />
+          <path d="M28 7L26 0L21 5Z" fill="#E2AE74" />
+          <path d="M9 14C9 19 27 19 27 14C24 12 21 14 18 14C15 14 12 12 9 14Z" fill="#FFF8F0" />
+          <circle cx="13.5" cy="12" r="1.3" fill="#1E242B" />
+          <circle cx="22.5" cy="12" r="1.3" fill="#1E242B" />
+          <circle cx="18" cy="14" r="1.5" fill="#1E242B" />
+          <circle cx="11" cy="14.5" r="2" fill="#E89A8C" fill-opacity="0.75" />
+          <circle cx="25" cy="14.5" r="2" fill="#E89A8C" fill-opacity="0.75" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- 頂部雙頁籤切換列 (Segment Control) -->
+    <nav class="jp-nav-tabs mb-3" role="tablist" aria-label="主要功能頁籤">
+      <button type="button" class="jp-nav-tab-btn active" id="tabBtnCalc" role="tab" aria-selected="true" aria-controls="panelCalc">
+        <i class="bi bi-calculator"></i>
+        <span>店家試算</span>
+      </button>
+      <button type="button" class="jp-nav-tab-btn" id="tabBtnGuide" role="tab" aria-selected="false" aria-controls="panelGuide">
+        <i class="bi bi-airplane-engines"></i>
+        <span>流程與機場機台</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         頁籤一：店家搜尋與退稅實拿試算 (Tab 1)
+         ======================================================================== -->
+    <div id="panelCalc" role="tabpanel" aria-labelledby="tabBtnCalc">
+      <!-- 搜尋與三層篩選面板 -->
+      <section class="mb-3" aria-label="店家搜尋與多維度篩選">
+        <div class="search-box-wrapper mb-2">
+          <i class="bi bi-search search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control search-input"
+            placeholder="輸入店名/別名（例：唐吉訶德、LUMINE、PARCO、寶可夢...）"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn d-none" aria-label="清除搜尋">
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
+        </div>
+
+        <!-- 篩選列 1：四大退稅公司 -->
+        <div class="filter-label-mini">
+          <i class="bi bi-layers-fill" style="color: var(--jp-primary-bright);"></i>
+          <span>四大退稅公司篩選（集中同平台更省事）</span>
+        </div>
+        <div class="chip-scroll mb-2" id="platformFilter">
+          <button type="button" class="jp-chip active" data-platform="全部">全部平台</button>
+          <button type="button" class="jp-chip" data-platform="J-TaxRefund">
+            <span class="plat-dot" style="background: var(--plat-jtax);"></span>J-TaxRefund
+          </button>
+          <button type="button" class="jp-chip" data-platform="Global Blue">
+            <span class="plat-dot" style="background: var(--plat-gb);"></span>Global Blue
+          </button>
+          <button type="button" class="jp-chip" data-platform="JPrefund">
+            <span class="plat-dot" style="background: var(--plat-jpre);"></span>JPrefund
+          </button>
+          <button type="button" class="jp-chip" data-platform="PIE VAT">
+            <span class="plat-dot" style="background: var(--plat-pie);"></span>PIE VAT
+          </button>
+          <button type="button" class="jp-chip" data-platform="商場共同櫃檯">
+            <span class="plat-dot" style="background: var(--plat-mall);"></span>商場共同櫃檯
+          </button>
+        </div>
+
+        <!-- 篩選列 2：區域篩選 -->
+        <div class="chip-scroll mb-1" id="regionFilter">
+          <button type="button" class="jp-chip active" data-region="全部">全部區域</button>
+          <button type="button" class="jp-chip" data-region="關東">關東</button>
+          <button type="button" class="jp-chip" data-region="關西">關西</button>
+          <button type="button" class="jp-chip" data-region="北海道">北海道</button>
+          <button type="button" class="jp-chip" data-region="九州">九州</button>
+          <button type="button" class="jp-chip" data-region="沖繩">沖繩</button>
+          <button type="button" class="jp-chip" data-region="全國">全國</button>
+        </div>
+
+        <!-- 篩選列 3：業態篩選 -->
+        <div class="chip-scroll" id="categoryFilter">
+          <button type="button" class="jp-chip active" data-category="全部">全部業態</button>
+          <button type="button" class="jp-chip" data-category="藥妝">藥妝</button>
+          <button type="button" class="jp-chip" data-category="百貨商場">百貨商場</button>
+          <button type="button" class="jp-chip" data-category="電器">電器</button>
+          <button type="button" class="jp-chip" data-category="服飾運動">服飾運動</button>
+          <button type="button" class="jp-chip" data-category="IP動漫/雜貨">IP動漫/雜貨</button>
+        </div>
+      </section>
+
+      <!-- 店家退稅情報列表（預設顯示前 6 筆並支援展開全部 18 間） -->
+      <section class="mb-3" aria-label="店家退稅情報列表">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+          <span class="small fw-bold" style="color: var(--jp-primary-bright);">
+            <i class="bi bi-shop me-1"></i>選擇消費店家 (共 <span id="storeCount">0</span> 間)
+          </span>
+          <span style="font-size: 0.74rem; color: var(--jp-text-muted);">點選卡片自動帶入試算</span>
+        </div>
+
+        <div id="storeList" class="d-flex flex-column gap-2">
+          <!-- 由 JS 動態渲染店家卡片（已全面套用 escapeHTML 防護） -->
+        </div>
+
+        <!-- 展開 / 收合更多店家按鈕 -->
+        <div id="expandBtnWrapper" class="mt-2 d-none">
+          <button type="button" id="toggleExpandBtn" class="expand-stores-btn">
+            <i class="bi bi-chevron-down me-1"></i>+ 展開全部 18 間店家
+          </button>
+        </div>
+      </section>
+
+      <!-- 互動式退稅實拿金額試算器卡片 -->
+      <section class="jp-card p-3 shadow mb-3" id="calculatorCard" aria-label="退稅實拿金額試算器">
+        <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3" style="border-color: var(--jp-border) !important;">
+          <div>
+            <div class="calc-section-title mb-1">
+              <i class="bi bi-calculator"></i>
+              <span>退稅實拿試算</span>
+            </div>
+            <div class="fw-bold fs-6 text-white" id="selectedStoreTitle">唐吉訶德 (Don Quijote)</div>
+          </div>
+          <div class="text-end">
+            <div class="mb-1" id="selectedPlatformBadgeWrap">
+              <span class="plat-badge plat-badge-jtax">J-TaxRefund</span>
+            </div>
+            <div>
+              <span class="badge badge-fee-free" id="selectedFeeBadge">平台手續費 0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 店家專屬退稅規則備註提示 -->
+        <div class="jp-alert-info p-2 mb-3 d-flex align-items-start gap-2">
+          <i class="bi bi-info-circle-fill mt-1"></i>
+          <div id="storeNoteText">PPIH 集團官方全額補貼，第一層退稅平台手續費 0%。</div>
+        </div>
+
+        <!-- 1. 輸入購買金額、含稅/未稅切換、10%/8% 稅率切換 -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+            <label for="amountInput" class="small fw-bold" style="color: var(--jp-text-muted);">購買金額 (JPY)</label>
+            <div class="d-flex gap-1 flex-wrap">
+              <!-- 含稅價 / 未稅價切換 -->
+              <div class="btn-group btn-group-sm jp-segment" role="group" aria-label="含稅或未稅切換">
+                <input type="radio" class="btn-check" name="priceBasis" id="basisInc" value="inc" checked />
+                <label class="btn" for="basisInc">含稅價</label>
+
+                <input type="radio" class="btn-check" name="priceBasis" id="basisEx" value="ex" />
+                <label class="btn" for="basisEx">未稅價</label>
+              </div>
+
+              <!-- 10% 一般品 / 8% 食品飲料切換 -->
+              <div class="btn-group btn-group-sm jp-segment" role="group" aria-label="消費稅率切換">
+                <input type="radio" class="btn-check" name="taxRate" id="rate10" value="0.10" checked />
+                <label class="btn" for="rate10">10% 一般品</label>
+
+                <input type="radio" class="btn-check" name="taxRate" id="rate8" value="0.08" />
+                <label class="btn" for="rate8">8% 食品飲料</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group amount-input-group mb-2">
+            <span class="input-group-text">¥</span>
+            <input
+              type="number"
+              id="amountInput"
+              class="form-control"
+              value="22000"
+              min="0"
+              step="100"
+              inputmode="numeric"
+              placeholder="輸入日圓金額"
+            />
+          </div>
+
+          <!-- 快速金額累加鈕 -->
+          <div class="d-flex justify-content-between gap-1">
+            <button type="button" class="quick-amt-btn flex-fill" data-add="5500">+¥5,500</button>
+            <button type="button" class="quick-amt-btn flex-fill" data-add="10000">+¥10,000</button>
+            <button type="button" class="quick-amt-btn flex-fill" data-add="30000">+¥30,000</button>
+            <button type="button" class="quick-amt-btn flex-fill" data-add="50000">+¥50,000</button>
+            <button type="button" class="quick-amt-btn" id="resetAmtBtn" title="清除">清除</button>
+          </div>
+        </div>
+
+        <!-- 2. 退款管道與發卡組織選擇 -->
+        <div class="mb-3">
+          <label class="small fw-bold mb-2 d-block" style="color: var(--jp-text-muted);">選擇退稅領款管道 / 發卡機構</label>
+          <div class="d-flex flex-column gap-2" id="refundMethodGroup">
+            <!-- 退回信用卡 - JCB -->
+            <div class="method-option active" data-method="card_jcb">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <input class="form-check-input mt-0" type="radio" name="refundMethod" id="mJcb" value="card_jcb" checked />
+                  <label class="fw-bold small mb-0 text-white" for="mJcb" style="cursor:pointer;">退回信用卡 — JCB 卡</label>
+                </div>
+                <span class="badge method-badge-dark" style="color: #87C2B1; border-color: rgba(94,139,126,0.45);">原幣請款・匯差 ~1.2%</span>
+              </div>
+              <div class="ps-4 mt-1" style="font-size: 0.74rem; color: var(--jp-text-muted);">
+                依日圓原幣別退刷，完美避開 DCC 台幣強制結算匯差陷阱。
+              </div>
+            </div>
+
+            <!-- 退回信用卡 - Visa / Mastercard -->
+            <div class="method-option" data-method="card_vm">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <input class="form-check-input mt-0" type="radio" name="refundMethod" id="mVm" value="card_vm" />
+                  <label class="fw-bold small mb-0 text-white" for="mVm" style="cursor:pointer;">退回信用卡 — Visa / Mastercard</label>
+                </div>
+                <span class="badge method-badge-dark">留意 DCC 匯率陷阱</span>
+              </div>
+              <div class="ps-4 mt-1" style="font-size: 0.74rem; color: var(--jp-text-muted);">
+                遇 Global Blue 易強制台幣(DCC)結算（匯差約 4.0%）；其他平台約 1.5%。
+              </div>
+            </div>
+
+            <!-- 機場現金機台領現 -->
+            <div class="method-option" data-method="airport_cash">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <input class="form-check-input mt-0" type="radio" name="refundMethod" id="mCash" value="airport_cash" />
+                  <label class="fw-bold small mb-0 text-white" for="mCash" style="cursor:pointer;">機場現金機台領現</label>
+                </div>
+                <span class="badge method-badge-dark">抽 10% + 零頭捨去</span>
+              </div>
+              <div class="ps-4 mt-1" style="font-size: 0.74rem; color: var(--jp-text-muted);">
+                扣除第二層機台手續費 10%（低消 ¥100 / 上限 ¥500），並依機台規則進行 ¥50/¥100 捨去。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 門檻不足 / DCC 陷阱 / 平台警告框 -->
+        <div id="dynamicWarningBox" class="jp-alert-coral p-2 mb-3 d-none">
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+            <div id="dynamicWarningText"></div>
+          </div>
+        </div>
+
+        <!-- 3. 試算結果輸出區 -->
+        <div class="p-3 result-panel">
+          <div class="row align-items-end mb-2">
+            <div class="col-7">
+              <div style="font-size: 0.78rem; color: var(--jp-text-muted);">預估實拿退稅金額</div>
+              <div class="fw-bold" style="font-size: 1.85rem; color: #FFFFFF; line-height: 1.15;">
+                ¥<span id="resNetJpy">1,976</span>
+              </div>
+              <div class="mt-1 d-flex align-items-center flex-wrap gap-1" style="font-size: 0.82rem; color: var(--jp-text-muted);">
+                <span>約合台幣 <strong style="color: var(--jp-primary-bright);">NT$ <span id="resNetTwd">425</span></strong></span>
+              </div>
+              <div class="mt-1">
+                <span class="status-pill-tag" id="rateSourceTag">
+                  <i class="bi bi-sliders"></i> 匯率狀態：手動設定（後續支援自動同步）
+                </span>
+              </div>
+            </div>
+            <div class="col-5 text-end">
+              <div style="font-size: 0.75rem; color: var(--jp-text-muted);">實際退稅率</div>
+              <div class="fw-bold fs-4" style="color: #87C2B1;" id="resEffectiveRate">8.98%</div>
+              <div style="font-size: 0.7rem; color: #758494;">(滿額最高 9.09%)</div>
+            </div>
+          </div>
+
+          <!-- 水平堆疊視覺比例進度條 -->
+          <div class="breakdown-bar my-2" role="img" aria-label="退稅金額構成比例條">
+            <div class="bar-net" id="barNet" style="width: 98.8%;" title="實拿金額"></div>
+            <div class="bar-platform" id="barPlatform" style="width: 0%;" title="第一層退稅商手續費"></div>
+            <div class="bar-loss" id="barLoss" style="width: 1.2%;" title="第二層領現/匯差損耗"></div>
+          </div>
+
+          <!-- 細項圖例 -->
+          <div class="d-flex flex-wrap justify-content-between gap-2 pt-1" style="font-size: 0.74rem; color: #CBD5E1;">
+            <div class="d-flex align-items-center gap-1">
+              <span class="d-inline-block rounded-circle" style="width:8px;height:8px;background:var(--plat-jtax);"></span>
+              <span>實拿：<strong class="text-white">¥<span id="legendNet">1,976</span></strong></span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <span class="d-inline-block rounded-circle" style="width:8px;height:8px;background:var(--plat-jpre);"></span>
+              <span>退稅商費：<strong class="text-white">¥<span id="legendPlatform">0</span></strong></span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <span class="d-inline-block rounded-circle" style="width:8px;height:8px;background:var(--jp-warn-coral);"></span>
+              <span>領現/匯差：<strong class="text-white">¥<span id="legendLoss">24</span></strong></span>
+            </div>
+          </div>
+
+          <hr class="my-2" style="border-color: var(--jp-border);" />
+          <div class="d-flex justify-content-between" style="font-size: 0.74rem; color: var(--jp-text-muted);">
+            <span>未稅商品金額：¥<span id="resExTax">20,000</span></span>
+            <span>原始消費稅額：¥<span id="resRawTax">2,000</span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================
+         頁籤二：2026 先付後退新制流程與主要機場機台查詢 (Tab 2)
+         ======================================================================== -->
+    <div id="panelGuide" class="d-none" role="tabpanel" aria-labelledby="tabBtnGuide">
+      <!-- 1. 2026年11月「先付後退」新制 4 步驟視覺時間軸 -->
+      <section class="jp-card p-3 mb-3" aria-label="2026先付後退新制四步驟">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3" style="border-color: var(--jp-border) !important;">
+          <div class="calc-section-title">
+            <i class="bi bi-signpost-split"></i>
+            <span>2026/11 先付後退新制 4 步驟</span>
+          </div>
+          <span class="badge badge-fee-normal">無密封袋・無50萬上限</span>
+        </div>
+
+        <div class="step-timeline">
+          <!-- Step 1 -->
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="fw-bold text-white small mb-1">市區購物先付「含稅全額」</div>
+            <p class="mb-0" style="font-size: 0.78rem; color: var(--jp-text-muted);">
+              廢除一般品與消耗品區分、取消 50 萬日圓上限與透明密封袋包裝。同店同日<strong class="text-white">未稅滿 ¥5,000</strong> 出示護照登錄，結帳時先支付含稅價格（離境前不可在境內拆封使用）。
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="fw-bold text-white small mb-1">離境前登錄退稅平台與收款帳戶</div>
+            <p class="mb-0" style="font-size: 0.78rem; color: var(--jp-text-muted);">
+              掃描收據上的 QR Code，在對應退稅平台（如 J-TaxRefund、Global Blue、JPrefund 或 PIE VAT App）綁定信用卡或選擇機場領現。建議優先綁定 <strong style="color: #87C2B1;">JCB 卡</strong> 避免匯差。
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="fw-bold text-white small mb-1">託運行李前，先過「海關確認」</div>
+            <p class="mb-2" style="font-size: 0.78rem; color: var(--jp-text-muted);">
+              抵達機場出境大廳後，<strong style="color: var(--jp-warn-coral-light);">務必先至海關 KIOSK 掃護照</strong>，或連上機場專用免費 Wi-Fi 透過 Visit Japan Web 線上核驗：
+            </p>
+            <!-- 海關專用 Wi-Fi 一鍵複製卡片 -->
+            <div class="wifi-box">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span style="color: var(--jp-text-muted);">專用 Wi-Fi：<strong class="text-white">Customs_WiFi_For_TaxRefund</strong></span>
+                <button type="button" class="copy-mini-btn" data-copy="Customs_WiFi_For_TaxRefund">複製名稱</button>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="color: var(--jp-text-muted);">連線密碼：<strong class="text-white">jcustoms</strong></span>
+                <button type="button" class="copy-mini-btn" data-copy="jcustoms">複製密碼</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="fw-bold text-white small mb-1">亮綠燈後託運，依管道領取退稅</div>
+            <p class="mb-0" style="font-size: 0.78rem; color: var(--jp-text-muted);">
+              確認螢幕亮起<strong style="color: #87C2B1;">綠燈</strong>即可託運行李；選擇退信用卡者自動入帳（約 1～4 週），選擇機場領現者須前往對應機台掃護照領取日圓現鈔。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 關鍵避坑指南卡片 -->
+      <section class="jp-alert-coral p-3 mb-3" aria-label="關鍵避坑指南">
+        <div class="fw-bold mb-2 d-flex align-items-center gap-1" style="font-size: 0.85rem; color: #FFD2D0;">
+          <i class="bi bi-shield-exclamation"></i>
+          <span>2026 新制三大關鍵避坑指南</span>
+        </div>
+        <ul class="ps-3 mb-0" style="font-size: 0.77rem; line-height: 1.55;">
+          <li class="mb-1"><strong>先亮綠燈再託運：</strong>若先將免稅商品託運才去掃海關機台，遇到抽檢亮紅燈時無法出示實物，將直接取消退稅資格。</li>
+          <li class="mb-1"><strong>同張收據少一件「全筆作廢」：</strong>海關抽檢採「整張收據」核對，只要同張收據內少帶一件商品（或已拆封吃掉），整筆退稅金額全部作廢。</li>
+          <li><strong>現金機台 100 日圓以下零頭捨去：</strong>機場自助領現機台僅吐千元鈔與百元硬幣，扣完手續費後的百元以下零頭直接無條件捨去。</li>
+        </ul>
+      </section>
+
+      <!-- 3. 雙系統現金機台對照說明 -->
+      <section class="jp-card p-3 mb-3" aria-label="雙系統現金機台不互通提醒">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="calc-section-title">
+            <i class="bi bi-cash-coin"></i>
+            <span>兩大現金機台系統（彼此不互通！）</span>
+          </div>
+        </div>
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="airport-sub-box h-100">
+              <span class="kiosk-system-badge sys-cash-japan d-inline-block mb-1">Cash JAPAN</span>
+              <div style="font-size: 0.73rem; color: var(--jp-text-ink);" class="fw-bold mb-1">支援退稅商：</div>
+              <div style="font-size: 0.72rem; color: var(--jp-text-muted);" class="mb-2">Global Blue、J-TaxRefund、JPrefund</div>
+              <div style="font-size: 0.7rem; color: #CBD5E1; border-top: 1px solid var(--jp-border); padding-top: 5px;">
+                收 10% 服務費（低消 ¥100 / 上限 ¥500），¥50 單位四捨五入。
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="airport-sub-box h-100">
+              <span class="kiosk-system-badge sys-self-tax d-inline-block mb-1">Self Tax Refund</span>
+              <div style="font-size: 0.73rem; color: var(--jp-text-ink);" class="fw-bold mb-1">支援退稅商：</div>
+              <div style="font-size: 0.72rem; color: var(--jp-text-muted);" class="mb-2">J-TaxRefund、JPrefund、Planet、PIE VAT</div>
+              <div style="font-size: 0.7rem; color: #CBD5E1; border-top: 1px solid var(--jp-border); padding-top: 5px;">
+                不支援 Global Blue；僅吐百元以上日圓（¥100 以下零頭捨去）。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 主要機場機台位置快篩 -->
+      <section class="mb-3" aria-label="主要機場機台位置查詢">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+          <span class="small fw-bold" style="color: var(--jp-primary-bright);">
+            <i class="bi bi-geo-alt-fill me-1"></i>出境機場機台查詢 (<span id="airportCount">0</span>)
+          </span>
+          <span style="font-size: 0.74rem; color: var(--jp-text-muted);">點選篩選航廈與安檢前後位置</span>
+        </div>
+
+        <!-- 機場快篩膠囊 -->
+        <div class="chip-scroll mb-2" id="airportFilter">
+          <button type="button" class="jp-chip active" data-airport="全部">全部機場</button>
+          <button type="button" class="jp-chip" data-airport="NRT">成田 NRT</button>
+          <button type="button" class="jp-chip" data-airport="HND">羽田 HND</button>
+          <button type="button" class="jp-chip" data-airport="KIX">關西 KIX</button>
+          <button type="button" class="jp-chip" data-airport="NGO">中部 NGO</button>
+          <button type="button" class="jp-chip" data-airport="FUK">福岡 FUK</button>
+          <button type="button" class="jp-chip" data-airport="CTS">新千歲 CTS</button>
+          <button type="button" class="jp-chip" data-airport="OKA">那霸 OKA</button>
+        </div>
+
+        <!-- 機場卡片列表 -->
+        <div id="airportList" class="d-flex flex-column gap-2">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================
+         專業頁尾資訊卡片：版本時間戳記、資料來源標註與隱私免責聲明
+         ======================================================================== -->
+    <footer class="jp-footer-box mt-4" aria-label="資料來源與免責聲明">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 mb-2 border-bottom" style="border-color: var(--jp-border) !important;">
+        <div class="d-flex align-items-center gap-1" style="color: var(--jp-text-ink);">
+          <i class="bi bi-calendar-check" style="color: var(--jp-primary-bright);"></i>
+          <span>資料最後校對日期：<strong id="footerUpdatedDate">2026-12-05</strong></span>
+        </div>
+        <span class="status-pill-tag" id="footerSourceMode">
+          <i class="bi bi-database-check"></i> 內建離線資料庫 v1.0
+        </span>
+      </div>
+
+      <div class="mb-2">
+        <strong style="color: var(--jp-text-ink);"><i class="bi bi-journal-bookmark me-1"></i>資料來源與參考規範：</strong>
+        <ul class="ps-3 mb-0 mt-1">
+          <li>政策依據：日本國稅廳（NTA）2026 年 11 月外國旅客免稅制度修訂規範。</li>
+          <li>平台與機台：參考 Global Blue、J-TaxRefund、JPrefund、PIE VAT 官方公告及日本各國際機場官方網站。</li>
+        </ul>
+      </div>
+
+      <div class="p-2 rounded mb-2" style="background-color: rgba(94, 139, 126, 0.12); border: 1px solid rgba(94, 139, 126, 0.3); color: #A6D4C6;">
+        <i class="bi bi-shield-lock-fill me-1"></i>
+        <strong>隱私安全保護：</strong>本工具純前端本地運算，不收集、不追蹤或上傳任何個人消費金額、信用卡與護照資料。
+      </div>
+
+      <div style="font-size: 0.7rem; color: #758494;">
+        ※ 免責聲明：本工具試算金額僅供購物規劃參考，實際退稅手續費、信用卡結算匯率（DCC）及機場機台零頭捨去規則，仍以結帳當下店家與各退稅平台最終核定為準。
+      </div>
+    </footer>
+  </main>
+
+  <!-- 複製成功提示小浮標 (Toast) -->
+  <div id="copyToast" class="position-fixed bottom-0 start-50 translate-middle-x mb-3 px-3 py-2 rounded-pill shadow d-none" style="background-color: var(--jp-primary); color: #fff; font-size: 0.8rem; z-index: 1050; border: 1px solid var(--jp-primary-bright);">
+    <i class="bi bi-check2-circle me-1"></i><span id="copyToastText">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 0. 系統設定與版本時間戳記集中管理 (APP_CONFIG)
+     *    未來更新日期、切換 Google Sheets 模式或預設匯率僅需修改此處
+     * ============================================================================
+     */
+    const APP_CONFIG = {
+      DATA_UPDATED_DATE: "2026-12-05",
+      DATA_SOURCE_MODE: "內建離線資料庫 v1.0",
+      DEFAULT_JPY_RATE: 0.215,
+      RATE_STATUS_LABEL: "手動設定（後續支援自動同步）",
+      // 預留第二階段雲端擴充端點（已在 CSP connect-src 放行）
+      FUTURE_ENDPOINTS: {
+        EXCHANGE_RATE_API: "https://open.er-api.com/v6/latest/JPY",
+        GOOGLE_SHEETS_URL: ""
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 1. 資安防禦函式：HTML 特殊字元跳脫 (DOM XSS 防護)
+     *    所有動態渲染的文字皆須經過此函式過濾，確保未來串接外部試算表時絕對安全
+     * ============================================================================
+     */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * ============================================================================
+     * 2. 內建 18 間熱門日本退稅店家資料庫 (STORES_DATA)
+     *    涵蓋四大退稅公司與商場共同櫃檯、百貨公司、運動用品及 IP 動漫專賣店
+     * ============================================================================
+     */
+    const STORES_DATA = [
+      {
+        id: "donki",
+        name: "唐吉訶德 (Don Quijote)",
+        aliases: ["donki", "驚安殿堂", "唐吉", "ドンキ"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "藥妝",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "PPIH 集團官方全額補貼，第一層退稅平台手續費 0%，直接拿滿消費稅額。"
+      },
+      {
+        id: "biccamera",
+        name: "Bic Camera (必酷)",
+        aliases: ["bic", "必酷", "ビックカメラ", "電器"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "電器",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "大型家電連鎖合作 J-TaxRefund 退稅手續費 0%，結帳別忘記併用外國人優惠券。"
+      },
+      {
+        id: "matsukiyo",
+        name: "松本清藥妝 (Matsumoto Kiyoshi)",
+        aliases: ["matsumoto", "松本清", "マツモトキヨシ", "藥妝"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "藥妝",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "直營路面店退稅手續費 0%（若開在百貨商場內的專櫃，則依該百貨規定辦理）。"
+      },
+      {
+        id: "daikoku",
+        name: "大國藥妝 (Daikoku Drug)",
+        aliases: ["daikoku", "大國", "ダイコクドラッグ", "藥妝"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "藥妝",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "退稅手續費 0%，常見於心齋橋、道頓堀、新宿等觀光一級戰區。"
+      },
+      {
+        id: "uniqlo",
+        name: "UNIQLO 路面旗艦店",
+        aliases: ["uq", "優衣庫", "ユニクロ", "服飾"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "服飾運動",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "路面獨立門市手續費 0%（進駐百貨與 Outlet 內的門市則跟隨該商場退稅系統）。"
+      },
+      {
+        id: "gu",
+        name: "GU 路面旗艦店",
+        aliases: ["gu", "極優", "ジーユー", "服飾"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "服飾運動",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "路面獨立門市與 UNIQLO 相同，退稅手續費 0%（百貨專櫃則依該商場系統）。"
+      },
+      {
+        id: "isetan",
+        name: "三越伊勢丹百貨 (Mitsukoshi Isetan)",
+        aliases: ["三越", "伊勢丹", "新宿伊勢丹", "銀座三越", "isetan"],
+        regions: ["關東", "關西", "北海道", "九州"],
+        category: "百貨商場",
+        platform: "Global Blue",
+        feeType: "percent_ex",
+        feeValue: 0.0155,
+        feeLabel: "收未稅價 1.55%",
+        badgeStyle: "normal",
+        hasDccRisk: true,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "由 Global Blue 承辦退稅，收取未稅價 1.55% 手續費；退刷信用卡請選用 JCB 卡。"
+      },
+      {
+        id: "takashimaya",
+        name: "高島屋百貨 (Takashimaya)",
+        aliases: ["高島屋", "タカシマヤ", "百貨", "精品"],
+        regions: ["關東", "關西"],
+        category: "百貨商場",
+        platform: "Global Blue",
+        feeType: "tiered_ex",
+        tiers: [
+          { max: 1000000, rate: 0.023 },
+          { max: 3000000, rate: 0.021 },
+          { max: 999999999, rate: 0.018 }
+        ],
+        feeLabel: "級距 1.8%~2.3%",
+        badgeStyle: "normal",
+        hasDccRisk: true,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "採級距費率：未稅 100 萬日圓以下收 2.3%，隨消費金額遞減至 2.1% / 1.8%。"
+      },
+      {
+        id: "daimaru",
+        name: "大丸松坂屋百貨 (Daimaru Matsuzakaya)",
+        aliases: ["大丸", "松坂屋", "心齋橋", "梅田", "東京站"],
+        regions: ["關東", "關西", "北海道", "九州"],
+        category: "百貨商場",
+        platform: "Global Blue",
+        feeType: "percent_ex",
+        feeValue: 0.0155,
+        feeLabel: "收未稅價 1.55%",
+        badgeStyle: "normal",
+        hasDccRisk: true,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "合作 Global Blue 平台收取未稅價 1.55% 手續費。"
+      },
+      {
+        id: "edion",
+        name: "愛電王 (EDION)",
+        aliases: ["edion", "愛電王", "エディオン", "電器", "難波"],
+        regions: ["關東", "關西", "北海道", "九州", "全國"],
+        category: "電器",
+        platform: "Global Blue",
+        feeType: "percent_ex",
+        feeValue: 0.0155,
+        feeLabel: "收未稅價 1.55%",
+        badgeStyle: "normal",
+        hasDccRisk: true,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "合作 Global Blue 平台收取未稅價 1.55% 手續費，退信用卡建議優先綁定 JCB 卡。"
+      },
+      {
+        id: "lumine",
+        name: "LUMINE 百貨 (新宿 / 有樂町 / 橫濱)",
+        aliases: ["lumine", "ルミネ", "新宿lumine", "est", "百貨"],
+        regions: ["關東"],
+        category: "百貨商場",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0.01,
+        feeLabel: "收未稅價 1.0%",
+        badgeStyle: "normal",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "合作 J-TaxRefund 系統，收取未稅金額約 1.0% 服務費，需於購物當天至館內退稅櫃檯集中辦理。"
+      },
+      {
+        id: "parco",
+        name: "PARCO 百貨 (澀谷 / 心齋橋 / 名古屋 / 福岡)",
+        aliases: ["parco", "パルコ", "澀谷parco", "心齋橋parco", "百貨"],
+        regions: ["關東", "關西", "北海道", "九州"],
+        category: "百貨商場",
+        platform: "JPrefund",
+        feeType: "percent_ex",
+        feeValue: 0.013,
+        feeLabel: "收未稅價 1.3%",
+        badgeStyle: "normal",
+        hasDccRisk: false,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: true,
+        note: "合作 JPrefund 平台（依分館約收 1.1%～1.55%）；澀谷等分館由各品牌專櫃個別辦理免稅。"
+      },
+      {
+        id: "marui",
+        name: "丸井百貨 (OIOI / Marui)",
+        aliases: ["marui", "oioi", "丸井", "マルイ", "新宿丸井"],
+        regions: ["關東", "關西", "九州"],
+        category: "百貨商場",
+        platform: "Global Blue",
+        feeType: "percent_ex",
+        feeValue: 0.0155,
+        feeLabel: "收未稅價 1.55%",
+        badgeStyle: "normal",
+        hasDccRisk: true,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "合作 Global Blue 平台收取未稅價 1.55% 手續費，退信用卡建議優先綁定 JCB 卡。"
+      },
+      {
+        id: "alpen",
+        name: "Alpen 集團 (Alpen TOKYO / Sports DEPO)",
+        aliases: ["alpen", "sports depo", "alpen outdoors", "運動用品", "露營", "高爾夫"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "服飾運動",
+        platform: "JPrefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: true,
+        note: "旗艦店退稅手續費 0% 並常有外國人 95 折優惠券；若欲於機場領現，須提前 2~3 天於 JPrefund 網頁預約。"
+      },
+      {
+        id: "pokemon_center",
+        name: "寶可夢中心 (Pokémon Center)",
+        aliases: ["pokemon", "寶可夢", "神奇寶貝", "ポケモンセンター", "ip"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "IP動漫/雜貨",
+        platform: "J-TaxRefund",
+        feeType: "percent_ex",
+        feeValue: 0,
+        feeLabel: "平台手續費 0%",
+        badgeStyle: "free",
+        hasDccRisk: false,
+        isJTaxRefund: true,
+        requiresAdvanceReservationForCash: false,
+        note: "獨立門市合作 J-TaxRefund 手續費 0%；若開在 PARCO 或百貨內的分店，可能改走該商場集中退稅櫃檯。"
+      },
+      {
+        id: "tokyo_character_street",
+        name: "東京車站一番街 (東京動漫人物街)",
+        aliases: ["東京車站", "一番街", "動漫人物街", "jump shop", "吉伊卡哇", "chiikawa", "拉拉熊"],
+        regions: ["關東"],
+        category: "IP動漫/雜貨",
+        platform: "商場共同櫃檯",
+        feeType: "percent_ex",
+        feeValue: 0.021,
+        feeLabel: "收未稅價 2.1%",
+        badgeStyle: "normal",
+        hasDccRisk: false,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "集結 Jump Shop、吉伊卡哇、拉拉熊等數十間 IP 專賣店，可跨店累計滿額後至 1F 日本橋口附近共同櫃檯退稅。"
+      },
+      {
+        id: "3coins",
+        name: "3COINS / 3COINS+plus",
+        aliases: ["3coins", "百元店", "雜貨", "スリーコインズ"],
+        regions: ["關東", "關西", "北海道", "九州", "沖繩", "全國"],
+        category: "IP動漫/雜貨",
+        platform: "JPrefund",
+        feeType: "fixed_jpy",
+        feeValue: 320,
+        feeLabel: "定額收 ¥320",
+        badgeStyle: "warn",
+        hasDccRisk: false,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: true,
+        note: "每筆交易固定扣除 ¥320 手續費！小額剛過 ¥5,000 門檻時手續費佔比極高，建議多買一點再退稅。"
+      },
+      {
+        id: "mitsui_outlet",
+        name: "三井 Outlet Park / LaLaport",
+        aliases: ["三井", "outlet", "lalaport", "木更津", "北廣島", "門真"],
+        regions: ["關東", "關西", "北海道", "九州", "全國"],
+        category: "百貨商場",
+        platform: "PIE VAT",
+        feeType: "percent_ex",
+        feeValue: 0.015,
+        feeLabel: "收未稅價 1.5%",
+        badgeStyle: "normal",
+        hasDccRisk: false,
+        isJTaxRefund: false,
+        requiresAdvanceReservationForCash: false,
+        note: "導入 PIE VAT 數位退稅（約收未稅 1.5%），須下載 PIE VAT App 登錄，離境過海關後於 App 內按請款。"
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. 內建主要機場退稅機台資料庫 (AIRPORTS_DATA)
+     * ============================================================================
+     */
+    const AIRPORTS_DATA = [
+      {
+        code: "NRT",
+        name: "東京 成田國際機場 (Narita)",
+        systems: ["Cash JAPAN", "Self Tax Refund"],
+        customsLocation: "T1 / T2 / T3 出境大廳報到櫃台旁（安檢前・託運行李前先掃護照確認綠燈）。",
+        cashKioskLocations: [
+          "【T1】4F 出境大廳南翼 / 北翼（安檢前・Cash JAPAN 與 Self Tax Refund 皆有設置）。",
+          "【T2】3F 出境大廳中央服務台旁（安檢前・Cash JAPAN 與 Self Tax Refund 皆有設置）。",
+          "【T3】2F 出境大廳通道旁（安檢前・設有多功能退稅終端）。"
+        ],
+        hours: "07:00 ～ 21:30（依航班時段調整）",
+        tip: "成田 T1/T2 同時具備兩大現金機台系統，過海關確認綠燈後，直接在出境大廳領現再去託運行李最順暢。"
+      },
+      {
+        code: "HND",
+        name: "東京 羽田國際機場 (Haneda)",
+        systems: ["Self Tax Refund"],
+        customsLocation: "T3（3F 出境大廳 K 櫃台後方）及 T2 國際線出發層（安檢前・託運前先過海關 KIOSK）。",
+        cashKioskLocations: [
+          "【T3】3F 出境大廳（安檢前）及 3F 管制區內免稅店大道旁（安檢後）設有 Self Tax Refund 機台。",
+          "【T2】國際線出發大廳（安檢前）設有 Self Tax Refund 機台。"
+        ],
+        hours: "24 小時開放（紅眼深夜航班亦可使用自助機台）",
+        tip: "羽田機場主要配置 Self Tax Refund 機台（不支援 Global Blue 領現），Global Blue 收據建議市區即綁定信用卡。"
+      },
+      {
+        code: "KIX",
+        name: "大阪 關西國際機場 (Kansai)",
+        systems: ["Cash JAPAN"],
+        customsLocation: "T1 4F 國際線出發大廳（A/H 島附近）及 T2 國際線出發區（安檢前・託運前先核驗）。",
+        cashKioskLocations: [
+          "【T1】4F 出境大廳北側 / 南側（安檢前）設有 Cash JAPAN 機台。",
+          "【T1】管制區內（安檢與出境審查後，中央免稅廣場旁）亦設有 Cash JAPAN 機台。",
+          "【T2】國際線出境大廳設有對應終端。"
+        ],
+        hours: "06:30 ～ 23:00",
+        tip: "關西機場出境人潮較多，建議提早 3 小時抵達；先連海關專用 Wi-Fi 用 Visit Japan Web 完成核驗可大幅省時。"
+      },
+      {
+        code: "NGO",
+        name: "名古屋 中部國際機場 (Chubu Centrair)",
+        systems: ["Cash JAPAN"],
+        customsLocation: "T1 3F 國際線出發大廳（報到櫃台中央走道，安檢前・託運前先確認）。",
+        cashKioskLocations: [
+          "【T1】3F 出境大廳（安檢前，近旅遊服務中心旁）設有 Cash JAPAN 現金退稅機台。"
+        ],
+        hours: "07:00 ～ 21:00",
+        tip: "機台集中於 T1 三樓出發大廳，過安檢前務必完成海關確認與現金領取。"
+      },
+      {
+        code: "FUK",
+        name: "福岡機場 (Fukuoka)",
+        systems: ["Cash JAPAN"],
+        customsLocation: "國際線航廈 3F 出境大廳（報到櫃台區域旁，安檢前・託運前先掃護照）。",
+        cashKioskLocations: [
+          "【國際線航廈】3F 出境大廳（安檢前）設有 Cash JAPAN 機台。",
+          "【國際線航廈】3F 管制區內（安檢與出境審查後免稅店旁）亦設有 Cash JAPAN 機台。"
+        ],
+        hours: "07:30 ～ 21:00",
+        tip: "福岡機場國際線安檢前後皆有 Cash JAPAN 機台，但海關確認步驟絕對要在託運行李前完成。"
+      },
+      {
+        code: "CTS",
+        name: "北海道 新千歲機場 (New Chitose)",
+        systems: ["Cash JAPAN"],
+        customsLocation: "國際線航廈 3F 出境大廳（報到櫃台區旁海關 KIOSK，安檢前）。",
+        cashKioskLocations: [
+          "【國際線航廈】3F 出境大廳（安檢前，近出境審查口旁）設有 Cash JAPAN 機台。"
+        ],
+        hours: "08:00 ～ 20:00",
+        tip: "冬季雪季航班與報到排隊較長，建議提前完成線上確認，領完日圓現鈔再進入安檢。"
+      },
+      {
+        code: "OKA",
+        name: "沖繩 那霸機場 (Naha)",
+        systems: ["Self Tax Refund"],
+        customsLocation: "國際線區域 3F 出境大廳（報到櫃台旁海關確認終端，安檢前）。",
+        cashKioskLocations: [
+          "【國際線區域】3F 出境大廳（安檢前）設有 Self Tax Refund 現金退稅機台。"
+        ],
+        hours: "08:30 ～ 20:30",
+        tip: "那霸機場配置 Self Tax Refund 機台，僅吐百元以上日圓（零頭不退）；若在百貨刷 Global Blue 建議選退信用卡。"
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 4. 應用程式狀態管理 (State)
+     * ============================================================================
+     */
+    const state = {
+      activeTab: "calc",                         // calc | guide
+      searchQuery: "",
+      selectedPlatform: "全部",
+      selectedRegion: "全部",
+      selectedCategory: "全部",
+      isStoreListExpanded: false,
+      selectedStore: STORES_DATA[0],
+      amount: 22000,
+      priceBasis: "inc",                         // inc (含稅價) | ex (未稅價)
+      taxRate: 0.10,                             // 0.10 (10% 一般品) | 0.08 (8% 食品飲料)
+      refundMethod: "card_jcb",                  // card_jcb | card_vm | airport_cash
+      exchangeRate: APP_CONFIG.DEFAULT_JPY_RATE,
+      selectedAirport: "全部"
+    };
+
+    /**
+     * ============================================================================
+     * 5. DOM 元素參照
+     * ============================================================================
+     */
+    const els = {
+      tabBtnCalc: document.getElementById("tabBtnCalc"),
+      tabBtnGuide: document.getElementById("tabBtnGuide"),
+      panelCalc: document.getElementById("panelCalc"),
+      panelGuide: document.getElementById("panelGuide"),
+
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      platformFilter: document.getElementById("platformFilter"),
+      regionFilter: document.getElementById("regionFilter"),
+      categoryFilter: document.getElementById("categoryFilter"),
+      storeList: document.getElementById("storeList"),
+      storeCount: document.getElementById("storeCount"),
+      expandBtnWrapper: document.getElementById("expandBtnWrapper"),
+      toggleExpandBtn: document.getElementById("toggleExpandBtn"),
+      exchangeRateInput: document.getElementById("exchangeRateInput"),
+
+      selectedStoreTitle: document.getElementById("selectedStoreTitle"),
+      selectedPlatformBadgeWrap: document.getElementById("selectedPlatformBadgeWrap"),
+      selectedFeeBadge: document.getElementById("selectedFeeBadge"),
+      storeNoteText: document.getElementById("storeNoteText"),
+      amountInput: document.getElementById("amountInput"),
+      resetAmtBtn: document.getElementById("resetAmtBtn"),
+      refundMethodGroup: document.getElementById("refundMethodGroup"),
+      dynamicWarningBox: document.getElementById("dynamicWarningBox"),
+      dynamicWarningText: document.getElementById("dynamicWarningText"),
+
+      resNetJpy: document.getElementById("resNetJpy"),
+      resNetTwd: document.getElementById("resNetTwd"),
+      rateSourceTag: document.getElementById("rateSourceTag"),
+      resEffectiveRate: document.getElementById("resEffectiveRate"),
+      barNet: document.getElementById("barNet"),
+      barPlatform: document.getElementById("barPlatform"),
+      barLoss: document.getElementById("barLoss"),
+      legendNet: document.getElementById("legendNet"),
+      legendPlatform: document.getElementById("legendPlatform"),
+      legendLoss: document.getElementById("legendLoss"),
+      resExTax: document.getElementById("resExTax"),
+      resRawTax: document.getElementById("resRawTax"),
+
+      airportFilter: document.getElementById("airportFilter"),
+      airportList: document.getElementById("airportList"),
+      airportCount: document.getElementById("airportCount"),
+
+      footerUpdatedDate: document.getElementById("footerUpdatedDate"),
+      footerSourceMode: document.getElementById("footerSourceMode"),
+
+      copyToast: document.getElementById("copyToast"),
+      copyToastText: document.getElementById("copyToastText")
+    };
+
+    /**
+     * ============================================================================
+     * 6. 輔助工具：四大退稅公司視覺配色 & 頁尾系統資訊綁定
+     * ============================================================================
+     */
+    function getPlatformVisualMeta(platformName) {
+      switch (platformName) {
+        case "J-TaxRefund":
+          return { badgeClass: "plat-badge-jtax", borderColor: "#5E8B7E" };
+        case "Global Blue":
+          return { badgeClass: "plat-badge-gb", borderColor: "#5C85B8" };
+        case "JPrefund":
+          return { badgeClass: "plat-badge-jpre", borderColor: "#C89B54" };
+        case "PIE VAT":
+          return { badgeClass: "plat-badge-pie", borderColor: "#8E7AB5" };
+        default:
+          return { badgeClass: "plat-badge-mall", borderColor: "#78909C" };
+      }
+    }
+
+    function syncConfigMetadata() {
+      if (els.exchangeRateInput) {
+        els.exchangeRateInput.value = APP_CONFIG.DEFAULT_JPY_RATE;
+      }
+      if (els.rateSourceTag) {
+        els.rateSourceTag.innerHTML = `<i class="bi bi-sliders"></i> 匯率狀態：${escapeHTML(APP_CONFIG.RATE_STATUS_LABEL)}`;
+      }
+      if (els.footerUpdatedDate) {
+        els.footerUpdatedDate.textContent = APP_CONFIG.DATA_UPDATED_DATE;
+      }
+      if (els.footerSourceMode) {
+        els.footerSourceMode.innerHTML = `<i class="bi bi-database-check"></i> ${escapeHTML(APP_CONFIG.DATA_SOURCE_MODE)}`;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 7. 核心退稅試算引擎 (兩層手續費 + 發卡行/機台損耗)
+     * ============================================================================
+     */
+    function calculateRefund() {
+      try {
+        const inputVal = Math.max(0, Number(state.amount) || 0);
+        const store = state.selectedStore;
+        const rate = Number(state.taxRate) || 0.10;
+
+        // 步驟 1：還原未稅價與原始消費稅額
+        let exTax = 0;
+        let rawTax = 0;
+        let grossAmount = 0;
+
+        if (state.priceBasis === "inc") {
+          grossAmount = inputVal;
+          exTax = Math.floor(inputVal / (1 + rate));
+          rawTax = grossAmount - exTax;
+        } else {
+          exTax = inputVal;
+          rawTax = Math.floor(exTax * rate);
+          grossAmount = exTax + rawTax;
+        }
+
+        const isUnderThreshold = exTax > 0 && exTax < 5000;
+
+        // 步驟 2：計算第一層（退稅商服務費）
+        let platformFee = 0;
+        if (exTax >= 5000) {
+          if (store.feeType === "percent_ex") {
+            platformFee = Math.round(exTax * store.feeValue);
+          } else if (store.feeType === "tiered_ex") {
+            const tier = store.tiers.find(t => exTax <= t.max) || store.tiers[store.tiers.length - 1];
+            platformFee = Math.round(exTax * tier.rate);
+          } else if (store.feeType === "fixed_jpy") {
+            platformFee = store.feeValue;
+          }
+        }
+
+        const afterPlatform = Math.max(0, rawTax - platformFee);
+
+        // 步驟 3：計算第二層（領現機台或信用卡匯差損耗）
+        let secondLayerLoss = 0;
+        let netJpy = 0;
+
+        if (exTax < 5000 || afterPlatform === 0) {
+          netJpy = 0;
+          platformFee = 0;
+          secondLayerLoss = 0;
+        } else if (state.refundMethod === "airport_cash") {
+          // 機場現金機台：扣除 10% 服務費（低消 ¥100 / 上限 ¥500）
+          let kioskFee = Math.round(afterPlatform * 0.10);
+          kioskFee = Math.min(500, Math.max(100, kioskFee));
+          const tempNet = Math.max(0, afterPlatform - kioskFee);
+
+          // 依退稅商對應機台規則進行捨去：PIE VAT / Self Tax Refund 採 ¥100 無條件捨去；其餘採 ¥50 單位捨去
+          if (store.platform === "PIE VAT") {
+            netJpy = Math.floor(tempNet / 100) * 100;
+          } else {
+            netJpy = Math.floor(tempNet / 50) * 50;
+          }
+          secondLayerLoss = Math.max(0, afterPlatform - netJpy);
+        } else if (state.refundMethod === "card_vm") {
+          // Visa / Mastercard：遇 Global Blue 強制 DCC 約 4.0% 匯差；其他平台約 1.5%
+          const lossRate = store.hasDccRisk ? 0.04 : 0.015;
+          secondLayerLoss = Math.round(afterPlatform * lossRate);
+          netJpy = Math.max(0, afterPlatform - secondLayerLoss);
+        } else {
+          // JCB 卡：原幣別日圓請款（約 1.2% 國際組織正常匯差）
+          secondLayerLoss = Math.round(afterPlatform * 0.012);
+          netJpy = Math.max(0, afterPlatform - secondLayerLoss);
+        }
+
+        const effectiveRate = grossAmount > 0 ? ((netJpy / grossAmount) * 100).toFixed(2) : "0.00";
+        const netTwd = Math.round(netJpy * state.exchangeRate);
+
+        renderCalculationUI({
+          exTax,
+          rawTax,
+          platformFee,
+          secondLayerLoss,
+          netJpy,
+          netTwd,
+          effectiveRate,
+          isUnderThreshold
+        });
+      } catch (err) {
+        console.error("試算過程發生錯誤:", err);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 8. 畫面渲染函式 (全面採用 escapeHTML 防護 DOM XSS)
+     * ============================================================================
+     */
+    function renderCalculationUI(res) {
+      els.resExTax.textContent = res.exTax.toLocaleString();
+      els.resRawTax.textContent = res.rawTax.toLocaleString();
+      els.resNetJpy.textContent = res.netJpy.toLocaleString();
+      els.resNetTwd.textContent = res.netTwd.toLocaleString();
+      els.resEffectiveRate.textContent = `${res.effectiveRate}%`;
+
+      els.legendNet.textContent = res.netJpy.toLocaleString();
+      els.legendPlatform.textContent = res.platformFee.toLocaleString();
+      els.legendLoss.textContent = res.secondLayerLoss.toLocaleString();
+
+      if (res.rawTax > 0 && res.netJpy > 0) {
+        const netPct = (res.netJpy / res.rawTax) * 100;
+        const platPct = (res.platformFee / res.rawTax) * 100;
+        const lossPct = Math.max(0, 100 - netPct - platPct);
+
+        els.barNet.style.width = `${netPct}%`;
+        els.barPlatform.style.width = `${platPct}%`;
+        els.barLoss.style.width = `${lossPct}%`;
+      } else {
+        els.barNet.style.width = "0%";
+        els.barPlatform.style.width = "0%";
+        els.barLoss.style.width = "0%";
+      }
+
+      // 動態警示規則整合（店家名稱皆經 escapeHTML 淨化）
+      const store = state.selectedStore;
+      const safeStoreName = escapeHTML(store.name);
+      const warnings = [];
+
+      if (res.isUnderThreshold) {
+        warnings.push(`目前未稅金額為 <strong>¥${res.exTax.toLocaleString()}</strong>，尚未達到日本「同店同日未稅滿 ¥5,000」免稅門檻，無法辦理退稅。`);
+      }
+      if (state.refundMethod === "card_vm" && store.hasDccRisk) {
+        warnings.push(`<strong>DCC 匯率陷阱警告：</strong>${safeStoreName} 配合的 <strong>Global Blue</strong> 對 Visa / Mastercard 經常強制以「新台幣 (DCC)」結算，匯差損耗高達 ~4.0%，強烈建議改綁 <strong>JCB 卡</strong> 結帳！`);
+      }
+      if (state.refundMethod === "card_vm" && store.isJTaxRefund) {
+        warnings.push(`<strong>J-TaxRefund 綁卡提醒：</strong>部分 J-TaxRefund 線上退稅頁面<strong>不支援 Mastercard</strong> 信用卡綁定，建議優先改用 <strong>JCB</strong> 或 Visa 卡。`);
+      }
+      if (!res.isUnderThreshold && store.feeType === "fixed_jpy" && res.exTax < 12000) {
+        warnings.push(`<strong>小額定額扣款警告：</strong>此店家每筆固定扣除 ¥${Number(store.feeValue) || 0} 手續費，目前消費金額較低，手續費吃掉超過一半退稅額，建議湊滿更多商品再退稅。`);
+      }
+      if (!res.isUnderThreshold && store.requiresAdvanceReservationForCash && state.refundMethod === "airport_cash") {
+        warnings.push(`<strong>JPrefund 領現預約警告：</strong>此店家合作 JPrefund 平台，若欲於機場機台領取日圓現鈔，<strong>務必在離境前 2～3 天於網頁完成領現預約</strong>，現場直接掃碼將無法吐鈔！`);
+      }
+
+      if (warnings.length > 0) {
+        els.dynamicWarningBox.classList.remove("d-none");
+        els.dynamicWarningText.innerHTML = warnings.join("<hr class='my-1 opacity-25'>");
+      } else {
+        els.dynamicWarningBox.classList.add("d-none");
+      }
+    }
+
+    function renderStoreList() {
+      const query = state.searchQuery.trim().toLowerCase();
+      const platform = state.selectedPlatform;
+      const region = state.selectedRegion;
+      const category = state.selectedCategory;
+
+      const filtered = STORES_DATA.filter(store => {
+        const matchPlatform = platform === "全部" || store.platform === platform;
+        const matchRegion = region === "全部" || store.regions.includes(region);
+        const matchCategory = category === "全部" || store.category === category;
+        const matchQuery =
+          !query ||
+          store.name.toLowerCase().includes(query) ||
+          store.category.toLowerCase().includes(query) ||
+          store.platform.toLowerCase().includes(query) ||
+          store.aliases.some(alias => alias.toLowerCase().includes(query));
+        return matchPlatform && matchRegion && matchCategory && matchQuery;
+      });
+
+      els.storeCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        els.storeList.innerHTML = `
+          <div class="jp-card p-4 text-center" style="color: var(--jp-text-muted);">
+            <i class="bi bi-search fs-4 d-block mb-1"></i>
+            <div class="small">找不到符合「${escapeHTML(state.searchQuery)}」的店家</div>
+            <div style="font-size:0.75rem;" class="mt-1">可嘗試切換「全部平台 / 全部區域」或輸入其他關鍵字</div>
+          </div>
+        `;
+        els.expandBtnWrapper.classList.add("d-none");
+        return;
+      }
+
+      // 無搜尋條件時預設顯示前 6 筆，可點擊「+ 展開全部 18 間店家」
+      const isFiltering = Boolean(query) || platform !== "全部" || region !== "全部" || category !== "全部";
+      const limitCount = 6;
+      const visibleStores = (!isFiltering && !state.isStoreListExpanded)
+        ? filtered.slice(0, limitCount)
+        : filtered;
+
+      if (!isFiltering && filtered.length > limitCount) {
+        els.expandBtnWrapper.classList.remove("d-none");
+        els.toggleExpandBtn.innerHTML = state.isStoreListExpanded
+          ? `<i class="bi bi-chevron-up me-1"></i>收合店家列表`
+          : `<i class="bi bi-chevron-down me-1"></i>+ 展開全部 ${filtered.length} 間店家`;
+      } else {
+        els.expandBtnWrapper.classList.add("d-none");
+      }
+
+      els.storeList.innerHTML = visibleStores.map(store => {
+        const isSelected = store.id === state.selectedStore.id;
+        const platMeta = getPlatformVisualMeta(store.platform);
+        const feeBadgeClass =
+          store.badgeStyle === "free"
+            ? "badge-fee-free"
+            : store.badgeStyle === "warn"
+            ? "badge-fee-warn"
+            : "badge-fee-normal";
+
+        return `
+          <div class="jp-card store-item p-2 px-3 ${isSelected ? "selected" : ""}" data-store-id="${escapeHTML(store.id)}" style="border-left-color: ${platMeta.borderColor};">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <div>
+                <div class="fw-bold text-white" style="font-size: 0.9rem;">${escapeHTML(store.name)}</div>
+                <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
+                  <span class="plat-badge ${platMeta.badgeClass}">${escapeHTML(store.platform)}</span>
+                  <span style="font-size: 0.72rem; color: var(--jp-text-muted);">${escapeHTML(store.category)}</span>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <span class="badge ${feeBadgeClass} mb-1">${escapeHTML(store.feeLabel)}</span>
+                <div style="font-size: 0.7rem; color: ${isSelected ? "var(--jp-primary-bright)" : "var(--jp-text-muted)"};">
+                  ${isSelected ? '<i class="bi bi-check-circle-fill"></i> 試算中' : '點擊試算'}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateSelectedStoreHeader() {
+      const store = state.selectedStore;
+      const platMeta = getPlatformVisualMeta(store.platform);
+
+      els.selectedStoreTitle.textContent = store.name;
+      els.selectedPlatformBadgeWrap.innerHTML = `<span class="plat-badge ${platMeta.badgeClass}">${escapeHTML(store.platform)}</span>`;
+      els.selectedFeeBadge.textContent = store.feeLabel;
+
+      els.selectedFeeBadge.className = "badge " + (
+        store.badgeStyle === "free"
+          ? "badge-fee-free"
+          : store.badgeStyle === "warn"
+          ? "badge-fee-warn"
+          : "badge-fee-normal"
+      );
+
+      els.storeNoteText.textContent = store.note;
+    }
+
+    function renderAirportList() {
+      const filterCode = state.selectedAirport;
+      const filtered = AIRPORTS_DATA.filter(a => filterCode === "全部" || a.code === filterCode);
+
+      els.airportCount.textContent = filtered.length;
+
+      els.airportList.innerHTML = filtered.map(airport => {
+        const sysBadges = airport.systems.map(sys => {
+          const cls = sys === "Cash JAPAN" ? "sys-cash-japan" : "sys-self-tax";
+          return `<span class="kiosk-system-badge ${cls}">${escapeHTML(sys)}</span>`;
+        }).join(" ");
+
+        const locationsHtml = airport.cashKioskLocations
+          .map(loc => `<li class="mb-1">${escapeHTML(loc)}</li>`)
+          .join("");
+
+        return `
+          <div class="jp-card p-3">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <div>
+                <div class="fw-bold text-white" style="font-size: 0.94rem;">${escapeHTML(airport.name)}</div>
+                <div style="font-size: 0.72rem; color: var(--jp-text-muted);">
+                  <i class="bi bi-clock me-1"></i>服務時段：${escapeHTML(airport.hours)}
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 justify-content-end flex-shrink-0">
+                ${sysBadges}
+              </div>
+            </div>
+
+            <div class="airport-sub-box mb-2">
+              <div class="fw-bold mb-1" style="font-size: 0.75rem; color: var(--jp-primary-bright);">
+                <i class="bi bi-passport me-1"></i>海關確認 KIOSK（託運行李前・安檢前）
+              </div>
+              <div style="font-size: 0.75rem; color: var(--jp-text-ink);">${escapeHTML(airport.customsLocation)}</div>
+            </div>
+
+            <div class="airport-sub-box mb-2">
+              <div class="fw-bold mb-1" style="font-size: 0.75rem; color: #87C2B1;">
+                <i class="bi bi-cash-stack me-1"></i>現金退稅機台位置（安檢前 / 安檢後）
+              </div>
+              <ul class="ps-3 mb-0" style="font-size: 0.74rem; color: var(--jp-text-ink);">
+                ${locationsHtml}
+              </ul>
+            </div>
+
+            <div style="font-size: 0.74rem; color: var(--jp-text-muted);">
+              <i class="bi bi-lightbulb text-warning me-1"></i>${escapeHTML(airport.tip)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * ============================================================================
+     * 9. 剪貼簿複製工具 (相容 iFrame 環境)
+     * ============================================================================
+     */
+    function copyTextToClipboard(text) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        els.copyToastText.textContent = `已複製：${text}`;
+        els.copyToast.classList.remove("d-none");
+        setTimeout(() => {
+          els.copyToast.classList.add("d-none");
+        }, 2000);
+      } catch (err) {
+        console.error("複製失敗:", err);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 10. 事件監聽初始化
+     * ============================================================================
+     */
+    function initEventListeners() {
+      // 雙頁籤切換
+      els.tabBtnCalc.addEventListener("click", () => {
+        state.activeTab = "calc";
+        els.tabBtnCalc.classList.add("active");
+        els.tabBtnCalc.setAttribute("aria-selected", "true");
+        els.tabBtnGuide.classList.remove("active");
+        els.tabBtnGuide.setAttribute("aria-selected", "false");
+        els.panelCalc.classList.remove("d-none");
+        els.panelGuide.classList.add("d-none");
+      });
+
+      els.tabBtnGuide.addEventListener("click", () => {
+        state.activeTab = "guide";
+        els.tabBtnGuide.classList.add("active");
+        els.tabBtnGuide.setAttribute("aria-selected", "true");
+        els.tabBtnCalc.classList.remove("active");
+        els.tabBtnCalc.setAttribute("aria-selected", "false");
+        els.panelGuide.classList.remove("d-none");
+        els.panelCalc.classList.add("d-none");
+      });
+
+      // 關鍵字即時搜尋
+      els.searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle("d-none", !state.searchQuery);
+        renderStoreList();
+      });
+
+      els.clearSearchBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        els.searchInput.value = "";
+        els.clearSearchBtn.classList.add("d-none");
+        renderStoreList();
+      });
+
+      // 篩選列 1：四大退稅公司膠囊切換
+      els.platformFilter.addEventListener("click", (e) => {
+        const chip = e.target.closest(".jp-chip");
+        if (!chip) return;
+        els.platformFilter.querySelectorAll(".jp-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.selectedPlatform = chip.dataset.platform;
+        renderStoreList();
+      });
+
+      // 篩選列 2：區域膠囊切換
+      els.regionFilter.addEventListener("click", (e) => {
+        const chip = e.target.closest(".jp-chip");
+        if (!chip) return;
+        els.regionFilter.querySelectorAll(".jp-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.selectedRegion = chip.dataset.region;
+        renderStoreList();
+      });
+
+      // 篩選列 3：業態膠囊切換
+      els.categoryFilter.addEventListener("click", (e) => {
+        const chip = e.target.closest(".jp-chip");
+        if (!chip) return;
+        els.categoryFilter.querySelectorAll(".jp-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.selectedCategory = chip.dataset.category;
+        renderStoreList();
+      });
+
+      // 展開 / 收合全部 18 間店家按鈕
+      els.toggleExpandBtn.addEventListener("click", () => {
+        state.isStoreListExpanded = !state.isStoreListExpanded;
+        renderStoreList();
+      });
+
+      // 點擊店家卡片切換試算標的
+      els.storeList.addEventListener("click", (e) => {
+        const card = e.target.closest(".store-item");
+        if (!card) return;
+        const found = STORES_DATA.find(s => s.id === card.dataset.storeId);
+        if (found) {
+          state.selectedStore = found;
+          renderStoreList();
+          updateSelectedStoreHeader();
+          calculateRefund();
+        }
+      });
+
+      // 購買金額輸入
+      els.amountInput.addEventListener("input", (e) => {
+        state.amount = e.target.value;
+        calculateRefund();
+      });
+
+      // 快速金額累加按鈕
+      document.querySelectorAll(".quick-amt-btn[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const addVal = Number(btn.dataset.add) || 0;
+          state.amount = (Number(state.amount) || 0) + addVal;
+          els.amountInput.value = state.amount;
+          calculateRefund();
+        });
+      });
+
+      // 清除按鈕
+      els.resetAmtBtn.addEventListener("click", () => {
+        state.amount = 0;
+        els.amountInput.value = "";
+        calculateRefund();
+      });
+
+      // 含稅價 / 未稅價切換
+      document.querySelectorAll('input[name="priceBasis"]').forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          state.priceBasis = e.target.value;
+          calculateRefund();
+        });
+      });
+
+      // 10% 一般品 / 8% 食品飲料切換
+      document.querySelectorAll('input[name="taxRate"]').forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          state.taxRate = parseFloat(e.target.value);
+          calculateRefund();
+        });
+      });
+
+      // 退款管道卡片點擊
+      els.refundMethodGroup.addEventListener("click", (e) => {
+        const opt = e.target.closest(".method-option");
+        if (!opt) return;
+        state.refundMethod = opt.dataset.method;
+
+        document.querySelectorAll(".method-option").forEach(el => el.classList.remove("active"));
+        opt.classList.add("active");
+        const radio = opt.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+
+        calculateRefund();
+      });
+
+      // 頂部台幣參考匯率微調
+      els.exchangeRateInput.addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val > 0) {
+          state.exchangeRate = val;
+          calculateRefund();
+        }
+      });
+
+      // 機場快篩膠囊切換
+      els.airportFilter.addEventListener("click", (e) => {
+        const chip = e.target.closest(".jp-chip");
+        if (!chip) return;
+        els.airportFilter.querySelectorAll(".jp-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.selectedAirport = chip.dataset.airport;
+        renderAirportList();
+      });
+
+      // Wi-Fi 複製按鈕
+      document.querySelectorAll(".copy-mini-btn[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyTextToClipboard(btn.dataset.copy);
+        });
+      });
+    }
+
+    // 初始化應用程式
+    document.addEventListener("DOMContentLoaded", () => {
+      syncConfigMetadata();
+      initEventListeners();
+      renderStoreList();
+      updateSelectedStoreHeader();
+      calculateRefund();
+      renderAirportList();
+    });
+  </script>
+</body>
+</html>
